@@ -1,0 +1,16 @@
+services:
+  archiva:
+    image: xetusoss/archiva:latest
+    container_name: archiva
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - archiva_data:/archiva-data
+      - archiva_logs:/archiva-logs
+
+volumes:
+  archiva_data:
+  archiva_logs:
